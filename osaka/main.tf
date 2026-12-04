@@ -266,7 +266,6 @@ resource "oci_core_remote_peering_connection" "this" {
 
 # https://registry.terraform.io/providers/oracle/oci/latest/docs/resources/core_drg_attachment_management
 # RPC向けDRGアタッチメントは直接作成できないため、作成後にmanagementリソースでルートテーブルを設定する
-# （OCI Terraformプロバイダの制約。rkweb本番コードでも同様の2段構成になっている）
 resource "oci_core_drg_attachment_management" "rpc" {
   attachment_type = "REMOTE_PEERING_CONNECTION"
   compartment_id  = var.compartment_id
