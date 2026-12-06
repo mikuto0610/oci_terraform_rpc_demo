@@ -24,7 +24,7 @@ variable "subnet_cidr" {
 }
 
 variable "peer_vcn_cidr" {
-  description = "Tokyo側VCNのCIDR全体。DRGルートテーブルの宛先として使う（例: 10.1.0.0/16）"
+  description = "Tokyo側VCNのCIDR全体。VCNルートテーブルの宛先として使う（例: 10.1.0.0/16）"
   type        = string
 }
 
