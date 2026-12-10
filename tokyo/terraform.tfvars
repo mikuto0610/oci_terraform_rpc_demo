@@ -12,6 +12,6 @@ instance_image_id   = "ocid1.image.xxxxxxxx"
 #   .pubファイルをこのtokyo/フォルダに置いた上で、ファイル名のみ（相対パス）を指定する
 instance_ssh_public_key_path = "ssh-key-tokyo.key.pub"
 
-# 1段目applyではnullのままでよい（RPC作成のみ）
-# 2段目applyでOsaka側のピア接続OCIDを記入する
-peer_rpc_id = null
+# 大阪側の output rpc_id / region を設定する
+peer_rpc_id      = "ocid1.remotepeeringconnection.xxxx"
+peer_region_name = "xxxx"
