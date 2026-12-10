@@ -4,7 +4,7 @@ variable "tenancy_ocid" {
 }
 
 variable "region" {
-  description = "Tokyo側のリージョン（例: ap-dcc-tokyo-1）"
+  description = "Tokyo側のリージョン"
   type        = string
 }
 
@@ -64,7 +64,7 @@ variable "instance_image_id" {
 }
 
 variable "instance_ssh_public_key_path" {
-  description = "インスタンスに登録するSSH公開鍵(.pub)のファイルパス。ローカルCLI実行なら絶対パス（~は展開されない）で指定できるが、Resource Manager(ORM)経由の場合はサンドボックス環境からアップロードした設定一式しか見えないため、main.tfと同じフォルダに.pubを置いた上で相対パス（ファイル名のみ）を指定すること"
+  description = "インスタンスに登録するSSH公開鍵(.pub)のファイルパス。Resource Manager(ORM)経由の場合はサンドボックス環境からアップロードした設定一式しか見えないため、main.tfと同じフォルダに.pubを置いた上で相対パス（ファイル名のみ）を指定すること"
   type        = string
 }
 
