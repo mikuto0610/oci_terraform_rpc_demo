@@ -69,7 +69,7 @@ variable "instance_ssh_public_key_path" {
 }
 
 variable "peer_rpc_id" {
-  description = "Osaka側RPCのOCID。1段目applyで相手が作成した後に設定する"
+  description = "Osaka側RPCのOCID"
   type        = string
   default     = null
 }
