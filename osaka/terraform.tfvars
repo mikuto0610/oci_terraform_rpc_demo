@@ -12,7 +12,6 @@ instance_image_id   = "ocid1.image.yyyyyyyy"
 #   .pubファイルをこのosaka/フォルダに置いた上で、ファイル名のみ（相対パス）を指定する
 instance_ssh_public_key_path = "ssh-key-osaka.key.pub"
 
-# 1段目applyではコメントアウトのままでよい（RPC作成のみ）
-# 2段目applyで東京側の output rpc_id / region を設定する
+# 東京側の output rpc_id / region を設定する
 peer_rpc_id      = null
 peer_region_name = "yyyy"
