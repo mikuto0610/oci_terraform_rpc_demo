@@ -252,8 +252,6 @@ resource "oci_core_drg_route_distribution_statement" "rpc_rd_accept_vcn" {
 #
 # 構成図の「DRG ⇔ Remote Peering ⇔ DRG」に対応する、Tokyo側のRPCオブジェクト。
 
-# 1段目apply: drg_idのみ指定して作成（peer_idはまだ設定しない）
-# 2段目apply: 相手のRPC OCIDが分かった時点でpeer_idを設定して再apply（peering connect）
 resource "oci_core_remote_peering_connection" "this" {
   compartment_id = var.compartment_id
   drg_id         = oci_core_drg.this.id
