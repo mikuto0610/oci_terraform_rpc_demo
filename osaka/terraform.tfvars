@@ -15,4 +15,4 @@ instance_ssh_public_key_path = "ssh-key-osaka.key.pub"
 # 1段目applyではコメントアウトのままでよい（RPC作成のみ）
 # 2段目applyで東京側の output rpc_id / region を設定する
 peer_rpc_id      = null
-peer_region_name = "ap-dcc-tokyo-1"
+peer_region_name = "yyyy"
