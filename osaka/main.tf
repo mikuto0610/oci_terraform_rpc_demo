@@ -259,7 +259,8 @@ resource "oci_core_remote_peering_connection" "this" {
   drg_id         = oci_core_drg.this.id
   display_name   = "osaka-test-rpc"
 
-  peer_id = var.peer_rpc_id
+  peer_id          = var.peer_rpc_id
+  peer_region_name = var.peer_region_name
 }
 
 # https://registry.terraform.io/providers/oracle/oci/latest/docs/resources/core_drg_attachment_management
