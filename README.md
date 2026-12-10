@@ -9,7 +9,7 @@ tokyo/
 ├── variables.tf       # 入力変数の定義
 └── terraform.tfvars   # 実際に入れる値（OCID等はダミー値。ご自身の環境の値に書き換えてください）
 osaka/
-└── （tokyoと同じ構成。display_nameの接頭辞がtyo→uky、CIDR/リージョンが入れ替わっているだけ）
+└── （tokyoと同じ構成。display_nameの接頭辞がtokyo→osaka、CIDR/リージョンが入れ替わっているだけ）
 ```
 
 ## 使う前に準備するもの
