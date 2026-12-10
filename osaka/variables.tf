@@ -68,8 +68,6 @@ variable "instance_ssh_public_key_path" {
   type        = string
 }
 
-# ---- 2段目apply（peering connect）で使う変数。1段目applyの時点ではnullのままで良い ----
-
 variable "peer_rpc_id" {
   description = "Tokyo側RPCのOCID。1段目applyで相手が作成した後に設定する"
   type        = string
