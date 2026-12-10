@@ -15,8 +15,8 @@ osaka/
 ## 使う前に準備するもの
 - SSH鍵ペア（検証用に新規作成することを推奨）
   ```bash
-  ssh-keygen -t rsa -N "" -f ./ssh-key-tyo.key   # tokyo用
-  ssh-keygen -t rsa -N "" -f ./ssh-key-uky.key   # osaka用
+  ssh-keygen -t rsa -N "" -f ./ssh-key-tokyo.key   # tokyo用
+  ssh-keygen -t rsa -N "" -f ./ssh-key-osaka.key   # osaka用
   ```
   できた`ssh-key-tyo.key.pub`・`ssh-key-uky.key.pub`を、それぞれ`tokyo/`・`osaka/`フォルダ直下に置いてください（`terraform.tfvars`の`instance_ssh_public_key_path`がこのファイル名を相対パスで参照しています）。**秘密鍵（拡張子なしの方）は絶対にこのフォルダに置かない・Terraformに渡さないこと。**
 - `terraform.tfvars`内の`xxxxxxxx`/`yyyyyyyy`になっている箇所を、実際の検証環境のOCID等に置き換える
