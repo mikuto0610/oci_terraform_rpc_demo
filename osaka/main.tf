@@ -22,7 +22,7 @@ provider "oci" {
 resource "oci_core_vcn" "this" {
   compartment_id = var.compartment_id
   cidr_blocks    = [var.vcn_cidr]
-  display_name   = "uky-test-vcn"
+  display_name   = "osaka-test-vcn"
 }
 
 ########## サブネット ##########
@@ -36,7 +36,7 @@ resource "oci_core_subnet" "private" {
   compartment_id             = var.compartment_id
   vcn_id                     = oci_core_vcn.this.id
   cidr_block                 = var.subnet_cidr
-  display_name               = "uky-test-subnet-private"
+  display_name               = "osaka-test-subnet-private"
   prohibit_public_ip_on_vnic = true
 
   route_table_id    = oci_core_route_table.private.id
@@ -58,7 +58,7 @@ resource "oci_core_instance" "vm" {
   compartment_id      = var.compartment_id
   availability_domain = var.availability_domain
   shape                = var.instance_shape
-  display_name         = "uky-test-vm"
+  display_name         = "osaka-test-vm"
 
   # Flex系シェイプ（例: VM.Standard.E4.Flex）を使う場合、Terraformのスキーマ上はoptionalだが
   # OCI API側は実質必須。固定シェイプ（非Flex）を使う場合はこのブロックは無視される。
@@ -70,7 +70,7 @@ resource "oci_core_instance" "vm" {
   create_vnic_details {
     subnet_id        = oci_core_subnet.private.id
     assign_public_ip = false
-    display_name     = "uky-test-vm-vnic"
+    display_name     = "osaka-test-vm-vnic"
   }
 
   source_details {
@@ -94,7 +94,7 @@ resource "oci_core_instance" "vm" {
 resource "oci_core_route_table" "private" {
   compartment_id = var.compartment_id
   vcn_id         = oci_core_vcn.this.id
-  display_name   = "uky-test-rt-private"
+  display_name   = "osaka-test-rt-private"
 
   route_rules {
     destination       = var.peer_vcn_cidr
@@ -113,7 +113,7 @@ resource "oci_core_route_table" "private" {
 resource "oci_core_security_list" "private" {
   compartment_id = var.compartment_id
   vcn_id         = oci_core_vcn.this.id
-  display_name   = "uky-test-sl-private"
+  display_name   = "osaka-test-sl-private"
 
   # 図の Egress: 0.0.0.0/0, All Protocols, All
   # 外向きの通信はすべて許可（戻りの通信もステートフルに許可されるため、これで十分）
@@ -162,7 +162,7 @@ resource "oci_core_security_list" "private" {
 
 resource "oci_core_drg" "this" {
   compartment_id = var.compartment_id
-  display_name   = "uky-test-drg"
+  display_name   = "osaka-test-drg"
 }
 
 # https://registry.terraform.io/providers/oracle/oci/latest/docs/resources/core_drg_attachment
@@ -171,7 +171,7 @@ resource "oci_core_drg" "this" {
 # 構成図の「VCNの点線枠とDRGアイコンをつなぐ線」に対応する。VCNをDRGに結びつける。
 resource "oci_core_drg_attachment" "vcn" {
   drg_id       = oci_core_drg.this.id
-  display_name = "uky-test-drg-atc-vcn"
+  display_name = "osaka-test-drg-atc-vcn"
 
   network_details {
     type = "VCN"
@@ -194,7 +194,7 @@ resource "oci_core_drg_attachment" "vcn" {
 # 教育用に明示したい場合はこちらでカスタムルートディストリビューションを割り当てる）
 resource "oci_core_drg_route_table" "vcn_rt" {
   drg_id          = oci_core_drg.this.id
-  display_name    = "uky-test-drg-vcn_rt"
+  display_name    = "osaka-test-drg-vcn_rt"
   is_ecmp_enabled = false
 
   # ルートテーブルに「どのルートディストリビューションのimportルールを適用するか」を明示する。
@@ -204,7 +204,7 @@ resource "oci_core_drg_route_table" "vcn_rt" {
 
 resource "oci_core_drg_route_distribution" "vcn_rd" {
   drg_id            = oci_core_drg.this.id
-  display_name      = "uky-test-drg-vcn_rd"
+  display_name      = "osaka-test-drg-vcn_rd"
   distribution_type = "IMPORT"
 }
 
@@ -226,7 +226,7 @@ resource "oci_core_drg_route_distribution_statement" "vcn_rd_accept_rpc" {
 # RPC向け（相手VCNのCIDRをここで学習・配布する）
 resource "oci_core_drg_route_table" "rpc_rt" {
   drg_id          = oci_core_drg.this.id
-  display_name    = "uky-test-drg-rpc_rt"
+  display_name    = "osaka-test-drg-rpc_rt"
   is_ecmp_enabled = false
 
   import_drg_route_distribution_id = oci_core_drg_route_distribution.rpc_rd.id
@@ -234,7 +234,7 @@ resource "oci_core_drg_route_table" "rpc_rt" {
 
 resource "oci_core_drg_route_distribution" "rpc_rd" {
   drg_id            = oci_core_drg.this.id
-  display_name      = "uky-test-drg-rpc_rd"
+  display_name      = "osaka-test-drg-rpc_rd"
   distribution_type = "IMPORT"
 }
 
@@ -259,7 +259,7 @@ resource "oci_core_drg_route_distribution_statement" "rpc_rd_accept_vcn" {
 resource "oci_core_remote_peering_connection" "this" {
   compartment_id = var.compartment_id
   drg_id         = oci_core_drg.this.id
-  display_name   = "uky-test-rpc"
+  display_name   = "osaka-test-rpc"
 
   peer_id = var.peer_rpc_id
 }
@@ -272,7 +272,7 @@ resource "oci_core_drg_attachment_management" "rpc" {
   network_id      = oci_core_remote_peering_connection.this.id
   drg_id          = oci_core_drg.this.id
 
-  display_name       = "uky-test-drg-atc-rpc"
+  display_name       = "osaka-test-drg-atc-rpc"
   drg_route_table_id = oci_core_drg_route_table.rpc_rt.id
 }
 
