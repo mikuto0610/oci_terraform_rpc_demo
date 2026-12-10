@@ -75,3 +75,9 @@ variable "peer_rpc_id" {
   type        = string
   default     = null
 }
+
+variable "peer_region_name" {
+  description = "Tokyo側のリージョン名"
+  type        = string
+  default     = null
+}
