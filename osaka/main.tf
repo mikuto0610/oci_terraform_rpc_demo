@@ -57,11 +57,10 @@ resource "oci_core_subnet" "private" {
 resource "oci_core_instance" "vm" {
   compartment_id      = var.compartment_id
   availability_domain = var.availability_domain
-  shape                = var.instance_shape
-  display_name         = "osaka-test-vm"
+  shape               = var.instance_shape
+  display_name        = "osaka-test-vm"
 
-  # Flex系シェイプ（例: VM.Standard.E4.Flex）を使う場合、Terraformのスキーマ上はoptionalだが
-  # OCI API側は実質必須。固定シェイプ（非Flex）を使う場合はこのブロックは無視される。
+  # Flexシェイプの場合に指定する
   shape_config {
     ocpus         = var.instance_ocpus
     memory_in_gbs = var.instance_memory_in_gbs
@@ -79,7 +78,6 @@ resource "oci_core_instance" "vm" {
   }
 
   metadata = {
-    # file()はTerraformを実行しているマシン上でそのパスのファイルを読み込む（~は展開されないので絶対パス必須）
     ssh_authorized_keys = file(var.instance_ssh_public_key_path)
   }
 }
