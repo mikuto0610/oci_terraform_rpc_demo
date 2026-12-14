@@ -14,4 +14,4 @@ instance_ssh_public_key_path = "ssh-key-osaka.key.pub"
 
 # 東京側の output rpc_id / region を設定する（大阪リージョンがアクセプタの場合、peer_rpc_idはnullで良い）
 peer_rpc_id      = null
-peer_region_name = "＜東京側のリージョン識別子＞"
+peer_region_name = "＜東京リージョンのリージョン識別子＞"
